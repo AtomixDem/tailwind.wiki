@@ -100,16 +100,115 @@ Controlla la spaziatura orizzontale tra le lettere:
 
 ---
 
-## Tipi di lista
+## Liste
 
-<head></head>
-Classe | Descrizione
--- | --
-list-none | Nessun marker visibile
-list-disc | Marker a pallino (predefinito ul)
-list-decimal | Numerazione (predefinito ol)
+Tailwind ti consente di stilizzare le liste usando classi utili per:
+- Tipo di lista
+- Posizione dei marker
+- Stile dei marker
+> Per "marker" si intende il trattino (-) il pallino (•) di una lista.
 
+### Tipi di lista:
 
+|  Classe          | Descrizione                          |
+|------------------|--------------------------------------|
+| `list-none`      | Nessun marker visibile               |
+| `list-disc`      | Marker a pallino (predefinito `<ul>`)|
+| `list-decimal`     | Numerazione (predefinito `<ol>`)     |
+
+Esempio:
+```html
+<ul class="list-disc pl-5">
+  <li>Elemento 1</li>
+  <li>Elemento 2</li>
+</ul>
+```
+
+### Posizione dei marker:
+
+|  Classe             |  Descrizione                             |
+|---------------------|------------------------------------------|
+| `list-inside`       | Il marker è dentro il contenitore        |
+| `list-outside`      | Il marker è fuori (comportamento default)|
+
+Esempio:
+```html
+<ul class="list-decimal list-inside">
+  <li>Elemento interno</li>
+  <li>Altro elemento</li>
+</ul>
+```
+
+---
+
+## Trasformazioni del testo
+
+| Classe         | Descrizione                                      |
+|----------------|--------------------------------------------------|
+| `uppercase`    | Trasforma tutte le lettere in **maiuscolo**      |
+| `lowercase`    | Trasforma tutte le lettere in **minuscolo**      |
+| `capitalize`   | **Maiuscola la prima lettera** di ogni parola    |
+| `normal-case`  | Rimuove tutte le trasformazioni precedenti       |
+
+---
+
+## Gestione dell'overflow del testo
+
+Tailwind CSS fornisce utility per gestire il comportamento del testo quando supera lo spazio disponibile nel contenitore.
+
+| Classe             | Descrizione                                     |
+|--------------------|-------------------------------------------------|
+| `truncate`         | Taglia il testo in eccesso e aggiunge "..."     |
+| `overflow-ellipsis`| Alias di `truncate`, aggiunge i puntini di sospensione |
+| `overflow-clip`    | Taglia il testo senza aggiungere puntini        |
+| `whitespace-nowrap`| Impedisce il ritorno a capo, il testo resta su una sola riga |
+| `break-words`      | Permette di andare a capo spezzando la parola  |
+| `break-normal`     | Comportamento di rottura parole predefinito     |
+
+---
+
+##Comportamenti di visualizzazione
+
+Tailwind CSS offre classi per controllare il comportamento di visualizzazione degli elementi, fondamentale per gestire layout e flusso del testo.
+
+| Classe           | Descrizione                                    |
+|------------------|------------------------------------------------|
+| `block`          | Elemento a blocco, occupa tutta la larghezza disponibile |
+| `inline`         | Elemento inline, si comporta come testo, non rompe linea |
+| `inline-block`   | Inline ma con proprietà di blocco (dimensioni, margini) |
+| `inline-flex`    | Inline con comportamento flexbox               |
+| `flex`           | Elemento blocco con layout flexbox             |
+| `hidden`         | Nasconde l’elemento (display: none)             |
+
+---
+
+## Allineamento verticale (`vertical-align`)
+
+Tailwind CSS fornisce utility per controllare l’allineamento verticale degli **elementi inline**, **inline-block** e **table-cell** rispetto ad altri elementi nella stessa riga.
+
+| Classe            | CSS equivalente         | Descrizione                                      |
+|-------------------|-------------------------|--------------------------------------------------|
+| `align-baseline`  | `vertical-align: baseline` | Allineato alla linea di base del testo (default) |
+| `align-top`       | `vertical-align: top`      | Allineato alla parte superiore dell'elemento più alto |
+| `align-middle`    | `vertical-align: middle`   | Allineato verticalmente al centro                |
+| `align-bottom`    | `vertical-align: bottom`   | Allineato alla parte inferiore                   |
+| `align-text-top`  | `vertical-align: text-top` | Allineato alla parte superiore del testo         |
+| `align-text-bottom`| `vertical-align: text-bottom` | Allineato alla parte inferiore del testo     |
+| `align-sub`       | `vertical-align: sub`      | Simula testo in posizione di pedice (subscript)  |
+| `align-super`     | `vertical-align: super`    | Simula testo in posizione di apice (superscript) |
+
+---
+
+## Gestione della suddivisione delle parole (`word-break`)
+
+Tailwind CSS fornisce utility per controllare **come** e **quando** spezzare le parole che superano lo spazio disponibile.
+
+| Classe           | CSS equivalente            | Descrizione                                                                 |
+|------------------|----------------------------|-----------------------------------------------------------------------------|
+| `break-normal`   | `overflow-wrap: normal; word-break: normal;` | Comportamento di default: spezza solo agli spazi            |
+| `break-words`    | `overflow-wrap: break-word;` | Permette di spezzare una parola lunga se necessario                         |
+| `break-all`      | `word-break: break-all;`     | Spezza ovunque, anche nel mezzo delle parole                                |
+| `truncate`       | `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;` | Tronca il testo lungo con "…" (puntini)                                    |
 
 ---
 
